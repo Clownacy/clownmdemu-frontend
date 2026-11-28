@@ -11,7 +11,7 @@ namespace RAII
 	struct Deleter
 	{
 		template<typename T>
-		auto operator()(T &&pointer)
+		decltype(auto) operator()(T &&pointer)
 		{
 			return Delete(std::forward<T>(pointer));
 		}
