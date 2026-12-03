@@ -8,13 +8,13 @@
 #ifdef USE_SYSTEM_MINIZIP
 	#include <minizip/unzip.h>
 #else
-	#include "../common/clowncd/libraries/chd/libchdr/deps/miniz-3.1.1/miniz.h"
+	#include "../common/clowncd/libraries/chd/libchdr/deps/miniz-3.1.2/miniz.h"
 #endif
 
 #ifdef USE_SYSTEM_ZSTD
 	#include <zstd.h>
 #else
-	#include "../common/clowncd/libraries/chd/libchdr/deps/zstd-1.5.7/zstd.h"
+	#include "../common/clowncd/libraries/chd/libchdr/deps/zstd-1.6.0/zstd.h"
 #endif
 
 #ifdef __EMSCRIPTEN__
