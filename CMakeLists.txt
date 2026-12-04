@@ -237,10 +237,11 @@ else()
 	target_link_libraries(clownmdemu SDL3::SDL3-static)
 endif()
 
-# Link FreeType.
+# Link FreeType (and Harfbuzz, which it depends on).
 find_package(Freetype)
-if(FREETYPE_FOUND)
-	target_link_libraries(clownmdemu Freetype::Freetype)
+find_package(harfuzz)
+if(FREETYPE_FOUND AND HARFBUZZ_FOUND)
+	target_link_libraries(clownmdemu Freetype::Freetype harfbuzz::harfbuzz)
 	target_sources(clownmdemu PRIVATE
 		"libraries/imgui/misc/freetype/imgui_freetype.cpp"
 		"libraries/imgui/misc/freetype/imgui_freetype.h"
