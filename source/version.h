@@ -5,6 +5,6 @@
 #define GIT_VERSION ""
 #endif
 
-#define VERSION "v1.6.13" GIT_VERSION
+#define VERSION "v1.6.13.1" GIT_VERSION
 
 #endif
