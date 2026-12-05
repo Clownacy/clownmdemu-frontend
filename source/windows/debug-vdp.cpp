@@ -429,7 +429,7 @@ void DebugVDP::MapViewer<Derived>::DisplayMap(
 				piece_position.y = std::floor(piece_position.y);
 
 				const auto destination_width = TileWidth() * 9.0f * dpi_scale;
-				ImGui::ImageWithProperFiltering(ImTextureRef(textures[0]), ImVec2(destination_width, destination_width * piece_height / piece_width), piece_position * piece_size / map_texture_size, (piece_position + ImVec2(1, 1)) * piece_size / map_texture_size);
+				ImGui::Image(ImTextureRef(textures[0]), ImVec2(destination_width, destination_width * piece_height / piece_width), piece_position * piece_size / map_texture_size, (piece_position + ImVec2(1, 1)) * piece_size / map_texture_size);
 				ImGui::SameLine();
 				piece_tooltip(piece_position.x, piece_position.y);
 				ImGui::EndTooltip();
@@ -912,7 +912,7 @@ void DebugVDP::GridViewer<Derived, default_line_length>::DisplayGrid(
 						if (destination_piece_size.x <= 24 * dpi_scale || destination_piece_size.y <= 24 * dpi_scale)
 						{
 							// Display a zoomed-in version of the tile, so that the user can get a good look at it.
-							ImGui::ImageWithProperFiltering(ImTextureRef(regenerating_pieces.textures[0]), ImVec2(destination_piece_size.x * 3.0f, destination_piece_size.y * 3.0f), current_piece_uv0, current_piece_uv1);
+							ImGui::Image(ImTextureRef(regenerating_pieces.textures[0]), ImVec2(destination_piece_size.x * 3.0f, destination_piece_size.y * 3.0f), current_piece_uv0, current_piece_uv1);
 						}
 
 						ImGui::EndTooltip();

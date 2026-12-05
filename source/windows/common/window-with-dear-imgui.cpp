@@ -126,24 +126,13 @@ void ImGui::ImageCopyableContextWindow(Window &window, SDL_Texture* const textur
 
 bool ImGui::ImageCopyable(Window &window, const ImTextureRef tex_ref, const ImVec2 &image_size, const ImVec2 &uv0, const ImVec2 &uv1)
 {
-	ImGui::ImageWithProperFiltering(tex_ref, image_size, uv0, uv1);
+	ImGui::Image(tex_ref, image_size, uv0, uv1);
 
 	const bool hovered = ImGui::IsItemHovered();
 
 	ImageCopyableContextWindow(window, static_cast<SDL_Texture*>(tex_ref.GetTexID()), uv0, uv1);
 
 	return hovered;
-}
-
-void ImGui::ImageWithProperFiltering(const ImTextureRef tex_ref, const ImVec2 &image_size, const ImVec2 &uv0, const ImVec2 &uv1)
-{
-	// Set scale mode.
-	ImGui::GetWindowDrawList()->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerFromTex);
-
-	ImGui::Image(tex_ref, image_size, uv0, uv1);
-
-	// Restore back to the default.
-	ImGui::GetWindowDrawList()->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerLinear);
 }
 
 ///////////////
@@ -256,6 +245,10 @@ void WindowWithDearImGui::StartDearImGuiFrame()
 	ImGui_ImplSDLRenderer3_NewFrame();
 	ImGui_ImplSDL3_NewFrame();
 	ImGui::NewFrame();
+
+	// Prevent Dear ImGui from overriding the texture sampling mode.
+	// If we don't do this, the tile viewer will use blurry linear sampling.
+	ImGui::GetBackgroundDrawList()->AddCallback(ImGui::GetPlatformIO().DrawCallback_SetSamplerFromTex);
 }
 
 void WindowWithDearImGui::FinishDearImGuiFrame()
