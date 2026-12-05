@@ -42,8 +42,6 @@ public:
 	using Base::WindowPopup;
 
 	friend Base;
-
-	void CartridgeChanged();
 };
 
 #endif /* CHEATS_H */
