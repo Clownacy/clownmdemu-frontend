@@ -626,6 +626,7 @@ static bool emulator_frame_advance;
 
 static std::optional<EmulatorInstance::StateBackup> quick_save_state;
 
+static Cheats::CodeSlots cheats_state;
 static std::optional<Cheats> cheats_window;
 static std::optional<DebugLogViewer> debug_log_window;
 static std::optional<DebugToggles> debugging_toggles_window;
@@ -2120,7 +2121,7 @@ void Frontend::Update()
 
 				ImGui::Separator();
 
-				PopupButton("Cheats", cheats_window, nullptr, std::make_pair(360, 214));
+				PopupButton("Cheats", cheats_window, nullptr, std::make_pair(360, 214), cheats_state);
 
 				ImGui::Separator();
 
