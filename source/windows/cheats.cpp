@@ -63,7 +63,7 @@ void Cheats::DisplayInternal(EmulatorInstance &emulator)
 			{
 				if (ImGui::BeginItemTooltip())
 				{
-					ImGui::TextFormatted("Address: {:06X}\nValue:     {:04X}\nSize:      {}", slot.decoded_cheat.address, slot.decoded_cheat.value, slot.decoded_cheat.value < 0x100 ? "Byte" : "Word");
+					ImGui::TextFormatted("Address: {:06X}\nValue:     {:04X}\nSize:      {}", slot.decoded_cheat.address, slot.decoded_cheat.value, slot.decoded_cheat.address >= 0xE00000 && slot.decoded_cheat.value < 0x100 ? "Byte" : "Word");
 					ImGui::EndTooltip();
 				}
 			}
