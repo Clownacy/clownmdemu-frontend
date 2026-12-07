@@ -239,7 +239,7 @@ endif()
 
 # Link FreeType (and Harfbuzz, which it depends on).
 find_package(Freetype)
-find_package(harfuzz)
+find_package(harfbuzz)
 if(FREETYPE_FOUND AND HARFBUZZ_FOUND)
 	target_link_libraries(clownmdemu Freetype::Freetype harfbuzz::harfbuzz)
 	target_sources(clownmdemu PRIVATE
