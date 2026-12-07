@@ -237,7 +237,7 @@ else()
 	target_link_libraries(clownmdemu SDL3::SDL3-static)
 endif()
 
-# Link FreeType (and Harfbuzz, which it depends on).
+# Link FreeType (and HarfBuzz, which it depends on).
 find_package(Freetype)
 find_package(harfbuzz)
 if(FREETYPE_FOUND AND HARFBUZZ_FOUND)
